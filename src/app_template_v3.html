@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전자 위험표지 데이터 진단판 v3</title>
+<meta name="description" content="사용제한·사용금지 시설물 데이터의 개방 상태 진단과 개방 수준별 시뮬레이션 (공공데이터포털·FMS 공개 화면 실측)">
+<style>
+:root{--bg:#f4f5f3;--card:#fff;--ink:#16211d;--mute:#56645f;--line:#d5dbd8;--acc:#0a6650;--acc2:#1d4f91;--warn:#9a6212;--bad:#b0302a;--ok:#2b7a4b;--chip:#eef2f0;
+--f:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--m:ui-monospace,"SFMono-Regular",Consolas,"D2Coding",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1513;--card:#172019;--ink:#e5eee9;--mute:#a1b1ab;--line:#2d3a35;--acc:#56c9aa;--acc2:#8db4ef;--warn:#e3ad55;--bad:#f08378;--ok:#73d29c;--chip:#1f2a26}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1513;--card:#172019;--ink:#e5eee9;--mute:#a1b1ab;--line:#2d3a35;--acc:#56c9aa;--acc2:#8db4ef;--warn:#e3ad55;--bad:#f08378;--ok:#73d29c;--chip:#1f2a26}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 var(--f)}
+main{max-width:1060px;margin:0 auto;padding:22px 16px 64px;display:grid;gap:20px}
+h1{font-size:25px;line-height:1.32;margin:0;word-break:keep-all}h2{font-size:18px;margin:0;word-break:keep-all}h3{font-size:15px;margin:0}
+p{margin:0}.sub{color:var(--mute);font-size:13.5px}.num{font-family:var(--m);font-variant-numeric:tabular-nums}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid;vertical-align:1px;white-space:nowrap}
+.t-real{color:var(--ok);border-color:var(--ok)}.t-design{color:var(--acc2);border-color:var(--acc2)}.t-assume{color:var(--warn);border-color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:12px 14px;display:grid;gap:3px}
+.tile b{font:700 26px/1.1 var(--m)}.tile.bad{border-left-color:var(--bad)}.tile.warn{border-left-color:var(--warn)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap;position:sticky;top:0}tr:last-child td{border-bottom:0}
+td.y{color:var(--ok);font-weight:600}td.n{color:var(--bad);font-weight:600}td.p{color:var(--warn);font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 62px;gap:10px;align-items:center;font-size:13.5px}
+.trk{height:16px;background:var(--chip);border-radius:4px;overflow:hidden;border:1px solid var(--line)}.trk i{display:block;height:100%;background:var(--acc)}
+.trk i.lo{background:var(--bad)}.trk i.mid{background:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 54px}}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ctl label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+select,input[type=search]{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.cmp{display:grid;grid-template-columns:minmax(150px,1.3fr) 1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cmp>div{padding:10px 12px;border-bottom:1px solid var(--line)}.cmp>div:nth-last-child(-n+3){border-bottom:0}
+.cmp .h{background:var(--chip);font-weight:600}.cmp .v{font:700 19px/1.25 var(--m)}.cmp .v small{display:block;font:400 12px/1.4 var(--f);color:var(--mute);margin-top:3px}
+.cmp .after{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+@media(max-width:560px){.cmp{grid-template-columns:1fr 1fr}.cmp .lab{grid-column:1/-1;background:var(--chip);border-bottom:0;padding-bottom:2px}.cmp .h.lab{display:none}.cmp .h:not(.lab){display:none}.cmp .v::before{content:attr(data-k);display:block;font:600 11.5px var(--f);color:var(--mute)}}
+.fx{font:12.5px/1.55 var(--m);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-x:auto}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.scene{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:6px;min-width:0}
+.card code{font:12.5px var(--m);word-break:break-all}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mute)}
+footer{font-size:12.5px;color:var(--mute);display:grid;gap:4px}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.btn,#theme{display:none}section{break-inside:avoid}}
+.hist{display:grid;gap:6px}.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--chip);border-radius:6px;font-size:13.5px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+</style></head><body><main>
+
+<header style="display:grid;gap:8px">
+<div class="top"><p class="sub">국토안전관리원 개방 데이터·FMS 공개 화면 실측 · 수집 2026-12-06 · <b>진단판 v3</b></p><button class="btn" id="theme" type="button" aria-label="화면 밝기 전환">밝게/어둡게</button></div>
+<h1>파일이 「사용금지」라 적은 시설, FMS로 확인하니 <span style="color:var(--bad)">이미 끝난 조치</span>였습니다</h1>
+<p style="max-width:76ch">개정 「시설물안전법」 제25조(2026. 8. 28. 시행)는 안전등급 D(미흡)·E(불량) 시설물의 위험표지에 「전자적 방식을 통하여 인식 가능한 표지」를 포함하도록 했습니다. 그러나 위험표지 서식(시행규칙 별표4, 2026. 8. 14. 개정)에는 전자 표지에 무엇을 담을지가 없습니다. 시설물통합정보시스템(FMS)은 시설물마다 QR(시설물 공개 화면 주소)을 주지만, 이는 FMS의 시설물 QR이지 위험표지 자체의 규격이 아닙니다. 그리고 기계가 읽는 개방 데이터에서 사용제한 정보를 찾으면, 시설물번호·위치·조치 기간이 없는 연 1회 파일 한 종뿐입니다.</p>
+<div class="legend"><span><span class="tag t-real">실측</span> 원자료를 직접 받아 센 값</span><span><span class="tag t-design">설계값</span> 제안대로 개방했을 때 정의상 나오는 값</span><span><span class="tag t-assume">가정</span> 확인 못 해 화면에서 바꿀 수 있게 둔 값</span></div>
+</header>
+
+<div class="tiles" id="tiles"></div>
+
+<section id="s3"><h2>1. 실측 — 파일의 사용제한·사용금지 78곳을 FMS 공개 화면에서 모두 찾아보면</h2>
+<p class="sub">파일 「공공 안전취약시설물관리정보」(15084221, 기준일 2025-12-31)는 D·E 212곳 중 78곳(전면 사용금지 26 + 일부 사용제한 52)을 사용제한·사용금지로 적습니다. 번호가 없어 이름·시도·시군구로 FMS 공개 화면(시설물 안전관리현황 정보공개)을 한 곳씩 검색하고, 찾은 곳은 FMS 시설물 화면의 「긴급안전조치 현황」을 읽었습니다(2026-12-06).</p>
+<div class="two"><div style="display:grid;gap:8px"><h3>찾은 결과 (78곳)</h3><div id="fmsbar" style="display:grid;gap:8px"></div></div>
+<div style="display:grid;gap:8px"><h3>조치 기간이 나온 <span id="nper"></span>곳 — 파일 기준일 기준, 조치가 끝난 뒤 지난 날수</h3><div id="hist" class="hist"></div></div></div>
+<div class="note" id="fmsnote"></div>
+<div class="ctl" style="grid-template-columns:1fr 1fr"><select id="fg" aria-label="파일 표시 구분"><option value="">78곳 전체</option><option value="전면 사용금지">파일=전면 사용금지 26곳</option><option value="일부 사용제한">파일=일부 사용제한 52곳</option></select><input id="fq" type="search" placeholder="시설물명 검색" aria-label="시설물명 검색"></div>
+<div class="tw" style="max-height:360px"><table><thead><tr><th>파일 표시</th><th>파일 시설물명</th><th>파일 주소</th><th>찾은 결과</th><th>FMS 번호</th><th>FMS 현재 등급</th><th>FMS 조치(가장 늦게 끝난 것)</th><th>기준일 대비 종료 후</th></tr></thead><tbody id="fms"></tbody></table></div>
+</section>
+
+<section id="s2"><h2>2. 시뮬레이션 — 개방 수준을 바꾸면 무엇이 달라지나</h2>
+<p class="sub">조건을 바꾸면 「적용 후」가 그 자리에서 다시 계산됩니다. 「지금」은 현행(파일 개방본, 연 1회)의 실측값입니다. 값마다 종류(실측·설계값·가정)를 붙였습니다.</p>
+<div class="ctl">
+<label>개방 수준<select id="lv">
+<option value="0">0. 지금 그대로</option>
+<option value="1">1단계 — 현 파일에 시설물번호·조치 기간·현재 유효 여부 열 추가</option>
+<option value="2" selected>2단계 — 1단계 + 좌표(WGS84)·열 정의서·변동분 오픈API</option></select></label>
+<label>갱신 주기<select id="pd"><option value="365">연 1회 (365일)</option><option value="30">월 1회 (30일)</option><option value="7">주 1회 (7일)</option><option value="1" selected>매일 (1일)</option></select></label>
+<label>대상 범위<select id="sc"><option value="de" selected>D·E등급 공공시설물 212곳(파일 수록분)</option><option value="base">기준표 전체 88,212곳</option></select></label>
+<label><span>좌표 채움률 <span class="tag t-assume">가정</span> <span class="num" id="cv"></span></span><input id="cr" type="range" min="0" max="100" step="1" value="100" aria-label="좌표 채움률 가정값"></label>
+</div>
+<div class="cmp" id="cmp" aria-live="polite"></div>
+<details open><summary class="sub" style="cursor:pointer">산식과 값의 출처</summary><div class="fx" id="fx" style="margin-top:8px"></div></details>
+</section>
+
+<section id="s7"><h2>3. 열 정의서·코드표·좌표계 — AI가 바로 읽는 개방 설계 (AI-Ready)</h2>
+<p class="sub">행정안전부 「공공데이터의 인공지능 친화적 관리 가이드라인」이 요구하는 열 정의·코드값·메타데이터를 데이터와 함께 엽니다. 지금 파일의 「사용제한여부」 열은 정의가 없어(포털 항목 설명란은 항목명 반복) 현재 상태인지 이력인지 알 수 없습니다 — 1절의 실측이 그 결과입니다.</p>
+<div class="tw"><table><thead><tr><th>열 이름</th><th>뜻</th><th>형식·코드</th><th>원천·쓰임</th></tr></thead><tbody id="meta"></tbody></table></div>
+<div class="two">
+<div class="card"><h3>좌표계 — 지금 오픈API는 두 가지가 섞여 있음 <span class="tag t-real">실측</span></h3><p class="sub">좌표가 나오는 세부 기능 22개 중 14개는 경위도(도), 8개는 투영좌표(m)이며 명세에 좌표계 표기가 없습니다.</p>
+<code>투영 예시값 (309361.98, 550907.20) → KATEC(TM128·Bessel)로 역산 시 WGS84 (126.97194, 37.55594) — 서울역 부근</code>
+<p class="sub">같은 명세의 경위도 예시값(126.96956, 37.55701)과 약 240m 떨어진 지점입니다. 한국 주요 좌표계(EPSG 5179·5186·5174·2097·5181)로 역산하면 모두 엉뚱한 위치가 나와 KATEC으로 <b>추정</b>합니다(공식 표기 없음). 제안: 모든 좌표를 WGS84 십진수 도로 통일하고 원 좌표계를 srcCrs 열에 남깁니다.</p></div>
+<div class="card"><h3>메타데이터 오류도 함께 고칠 것 <span class="tag t-real">실측</span></h3><p class="sub">포털의 15084221 설명은 안전취약시설물을 「제1·2종 시설물에 해당하지 않으면서 … 소규모 시설물」로 적지만, 파일에는 1종 3곳·2종 24곳도 들어 있습니다(3종 185곳). 「사용제한여부」 칸이 빈 곳 50곳에는 사유가 없습니다 → 사유 코드(measure=9)와 함께 엽니다.</p></div>
+</div>
+</section>
+
+<section id="s1"><h2>4. 한 시설물, 네 창구 — 무엇이 어디에 있나</h2>
+<p class="sub">같은 FMS 원천이 창구마다 다른 모양으로 나갑니다. 칸은 모두 2026-12-06에 원문 화면·명세·파일을 직접 열어 확인한 것입니다.</p>
+<div class="tw"><table><thead><tr><th>창구 · 개방본</th><th>시설물번호</th><th>위치</th><th>좌표</th><th>사용제한·조치 기간</th><th>형식·갱신</th></tr></thead><tbody id="win"></tbody></table></div>
+<p class="sub" id="winnote"></p></section>
+
+<section id="s4"><h2>5. 한 장면 — 자유시장A동(충남 천안)</h2>
+<div class="scene">
+<div class="card"><h3>지금 개방 파일에서 보이는 것</h3><code>시설물명=자유시장A동 · 주소=충남 천안 · 사용제한여부=전면 사용금지 · DE등급판정일=2025-03-21</code><p class="sub">번호·위치·조치 기간이 없어, 이 금지가 지금도 유효한지와 어느 건물인지를 기계가 알 수 없습니다.</p></div>
+<div class="card"><h3>FMS 시설물 QR 화면(사람용)에서 보이는 것</h3><code>/facilityInfo/AR1969-0000378 · D등급 · 긴급안전조치 2025-06-18~2025-06-30 전면 사용금지 · 위험표지, 방송·인터넷 주민공지</code><p class="sub">파일 기준일(2025-12-31)에 이미 184일 전 끝난 조치입니다. QR 화면에는 위치가 없고, 내려받거나 API로 읽을 수 있는 형식이 아닙니다.</p></div>
+</div>
+<div class="card" style="border-color:var(--acc)"><h3>제안대로 열면 한 줄 <span class="tag t-design">설계 예시</span></h3><code id="row"></code><p class="sub">〈 〉 안은 실제 값이 아니라 칸 이름입니다. 칸은 관리원 오픈API 명세에 이미 있는 항목(facilNo·gisX·gisY)과 FMS 「긴급안전조치 현황」 항목을 옮기고, 「현재 유효 여부」를 산출 열로 더한 것입니다.</p></div>
+</section>
+
+<section id="s5"><h2>6. 파일 개방본 실측 — 결합·주소 정밀도·D·E 212곳</h2>
+<div class="two"><div style="display:grid;gap:8px"><h3>각 파일을 기준표(88,212행)에 시설명+주소로 붙였을 때 정확히 1행에 붙는 비율 <span class="tag t-real">실측</span></h3><p class="sub">분모 = 각 파일의 행 수. 초록 95% 이상, 주황 50~95%, 빨강 50% 미만.</p><div id="join" style="display:grid;gap:7px"></div></div>
+<div style="display:grid;gap:8px"><h3>D·E 212곳 <span class="tag t-real">실측</span> · 기준일 2025-12-31</h3><div id="de" style="display:grid;gap:7px"></div><p class="sub" id="denote"></p></div></div>
+<p class="sub" id="joinnote"></p></section>
+
+<section id="s6"><h2>7. 개방 데이터 170종 진단표 (파일 147 · 오픈API 23)</h2>
+<p class="sub">파일은 상세 화면의 열 구성, 오픈API는 명세의 출력 항목으로 판정했습니다. ●=있음.</p>
+<div class="ctl" style="grid-template-columns:2fr 1fr"><input id="q" type="search" placeholder="데이터 이름 검색" aria-label="데이터 이름 검색"><select id="flt" aria-label="조건"><option value="">전체</option><option value="api">오픈API만</option><option value="file">파일만</option><option value="no">시설물번호 있음</option><option value="xy">좌표 있음</option><option value="lim">사용제한 정보 있음</option><option value="addrnono">주소는 있고 번호 없음</option></select></div>
+<p class="sub" id="cnt"></p>
+<div class="tw" style="max-height:420px"><table><thead><tr><th>데이터</th><th>형</th><th>수정일</th><th>주소</th><th>번호</th><th>좌표</th><th>등급</th><th>사용제한</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<footer>
+<p>용어: 「기준표」 = 공공데이터포털 「공공시설물안전관리현황」(15046036, 88,212행). 「D·E」 = 안전등급 D(미흡)·E(불량). 「창구」 = 같은 정보를 내보내는 경로(파일·오픈API·재난안전데이터 공유플랫폼·FMS 화면).</p>
+<p>자료: 공공데이터포털 국토안전관리원 제공 데이터·오픈API 명세, 행정안전부 재난안전데이터 공유플랫폼 미리보기, 시설물통합정보시스템(FMS) 시설물 안전관리현황 정보공개 화면, 국가법령정보센터. 모두 2026-12-06 열람.</p>
+<p>오픈API의 실제 응답 좌표 채움률은 인증키로만 잴 수 있어 「가정」으로 둡니다(명세에는 좌표 항목이 있음). 재현 코드·원자료 목록·78곳 조회 기록은 저장소에 있습니다. 진단판 v3.</p>
+</footer>
+</main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('ko-KR');
+const T={real:'<span class="tag t-real">실측</span>',design:'<span class="tag t-design">설계값</span>',assume:'<span class="tag t-assume">가정</span>'};
+(function(){const r=document.documentElement,b=$('theme');b.onclick=()=>{const dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark'}})();
+const S=D.S,FS=D.FS;
+$('tiles').innerHTML=[
+['bad',FS.per+' / '+FS.per+'곳','조치 기간이 나온 곳 모두, 파일 기준일(2025-12-31)에 진행 중인 사용제한·금지 없음',T.real],
+['bad',fmt(FS.max)+'일','조치가 끝난 뒤에도 파일에 사용제한·금지로 남은 최장 기간 (중앙값 '+fmt(FS.med)+'일)',T.real],
+['warn','0 / '+D.restricted+'곳','사용제한·금지 시설 중 기계가 위치를 아는 곳',T.real],
+['',S.lim_api+' / 23종','사용제한·조치 항목이 있는 오픈API',T.real]
+].map(([c,v,l,t])=>`<div class="tile ${c}"><b>${v}</b><span>${l}</span><span>${t}</span></div>`).join('');
+/* 1. FMS 78곳 */
+const F=D.fms,cnt={'시설물번호 하나로 특정':FS.ident,'후보 여럿(특정 불가)':FS.cand,'공개 화면에서 못 찾음':FS.notfound};
+$('fmsbar').innerHTML=Object.entries(cnt).map(([k,v])=>`<div class="bar"><span>${k}</span><div class="trk"><i class="${k.startsWith('시설물')?'':'lo'}" style="width:${v/FS.total*100}%"></i></div><span class="num">${v}곳</span></div>`).join('');
+$('nper').textContent=FS.per;
+const B=[['기준일 뒤 새 조치',x=>x<=0],['180일 이하',x=>x>0&&x<=180],['181~365일',x=>x>180&&x<=365],['366~730일',x=>x>365&&x<=730],['731~1,095일',x=>x>730&&x<=1095],['1,096일 이상',x=>x>1095]];
+const ds=F.filter(f=>f.d!==null).map(f=>f.d);
+$('hist').innerHTML=B.map(([k,fn])=>{const v=ds.filter(fn).length;return `<div class="bar"><span>${k}</span><div class="trk"><i class="${k.startsWith('기준일')?'mid':'lo'}" style="width:${v/ds.length*100}%"></i></div><span class="num">${v}곳</span></div>`}).join('');
+$('fmsnote').innerHTML=`${T.real} 78곳 중 <b>${FS.ident}곳</b>을 시설물번호 하나로 특정했고, 그중 조치 기간이 나온 <b>${FS.per}곳 모두</b> 파일 기준일(2025-12-31)에 진행 중인 사용제한·금지가 없었습니다. ${FS.ended}곳은 이미 끝난 조치(종료 후 중앙값 ${fmt(FS.med)}일, 최장 ${fmt(FS.max)}일, 1년 넘은 곳 ${FS.over365}곳)였고, 1곳은 기준일 뒤 새 조치가 시작됐습니다(파일에는 반영 안 됨). 특정한 곳 중 <b>${FS.abc}곳</b>은 현재 A~C등급입니다. 기간 미기재·조치 기록 없음 ${FS.noper}곳. 찾지 못한 곳에는 국방·보안 시설(공개 전 동의 대상)과 명칭이 바뀐 시설이 섞여 있는 것으로 보이나, 화면만으로는 이유를 확정할 수 없습니다.`;
+function drawF(){const g=$('fg').value,q=$('fq').value.trim();
+ $('fms').innerHTML=F.filter(r=>(!g||r.grp===g)&&(!q||r.n.includes(q))).map(r=>`<tr><td>${r.grp}</td><td>${r.n}</td><td>${r.a}</td><td>${r.j}</td><td class="num">${r.no||'—'}</td><td>${r.g||'—'}</td><td>${r.em||'—'}</td><td class="num">${r.d===null?'—':r.d<=0?'기준일 뒤 '+(-r.d)+'일에 종료':fmt(r.d)+'일'}</td></tr>`).join('');}
+$('fg').addEventListener('change',drawF);$('fq').addEventListener('input',drawF);drawF();
+/* 2. 시뮬레이션 */
+function model(L,P,scope,c){
+  const N=scope==='de'?212:D.base_rows, R=D.restricted;
+  const valid = L>=1 ? {v:R,t:'design',n:'현재 유효 여부 열(조치 시작·종료일로 자동 산출)'} : {v:0,t:'real',n:'파일로 판별 불가 — FMS 대조 결과 기간이 나온 '+FS.per+'곳 모두 기준일에 조치 없음'};
+  const stale = L>=1 ? {v:'최대 '+P+'일',t:'design',n:'해제가 다음 갱신에 반영(최대 = 주기)'} : {v:'최장 '+fmt(FS.max)+'일',t:'real',n:'FMS 종료일 → 파일 기준일, 중앙값 '+fmt(FS.med)+'일'};
+  const per = L===0 ? D.gap.days : P;
+  const gap = L===0 ? {v:'최대 '+D.gap.days+'일',t:'real',n:D.gap.base+' → 다음 등록 예정 '+D.gap.next+'(포털 공고 일정)'} : {v:'최대 '+P+'일',t:'design',n:'선택한 갱신 주기'};
+  const loc = L===0 ? {v:0,t:'real',n:'파일에 번호·좌표 없음'} : {v:Math.round(R*c/100),t:'assume',n:'78 × 좌표 채움률'};
+  const join = L===0 ? (scope==='de'?{v:0,t:'real',n:'원문 그대로 결합(약칭을 풀면 '+D.dej.norm_unique+'곳이 붙지만 기준표에도 번호·좌표 없음)'}:{v:D.base_unique_rate,t:'real',n:'기준표 자체 유일률 — 이름+주소 중복 '+fmt(D.base_dup)+'행 제외'}) : {v:100,t:'design',n:'시설물번호 일치로 결합(정의상)'};
+  const pts = L===0 ? {v:0,t:'real',n:'파일에 좌표 열 없음'} : {v:Math.round(N*c/100),t:'assume',n:'N × 좌표 채움률'};
+  const calls = L===0 ? {v:'결합 불가',t:'real',n:'번호가 없어 오픈API로 위치를 끌어올 수 없음'} : L===1 ? {v:fmt(scope==='de'?N:Math.ceil(N/20))+'회',t:'design',n:scope==='de'?'이용자 시스템이 번호별로 오픈API 1회씩':'오픈API 20건씩 전체 페이지'} : {v:'1회',t:'design',n:'일괄 파일 1회'};
+  return {N,valid,stale,gap,loc,join,pts,calls,per};
+}
+function sim(){
+  const L=+$('lv').value,P=+$('pd').value,sc=$('sc').value,c=+$('cr').value; $('cv').textContent=c+'%';
+  const a=model(0,365,sc,c),b=model(L,P,sc,c);
+  const rows=[['① 사용제한·금지 78곳 중 지금 유효한지 확인되는 곳',x=>({...x.valid,v:fmt(x.valid.v)+'곳'})],
+   ['② 해제된 조치가 데이터에서 바뀌기까지',x=>x.stale],
+   ['③ 파일 갱신 공백',x=>x.gap],
+   ['④ 사용제한·금지 78곳 중 기계가 위치를 아는 곳',x=>({...x.loc,v:fmt(x.loc.v)+'곳'})],
+   ['대상 시설 수 N',x=>({v:fmt(x.N)+'곳',t:'real',n:sc==='de'?'파일 15084221':'파일 15046036'})],
+   ['기준표 자동 결합률',x=>({...x.join,v:typeof x.join.v==='number'?x.join.v.toFixed(1)+'%':x.join.v})],
+   ['지도 한 점으로 특정 가능한 시설',x=>({...x.pts,v:fmt(x.pts.v)+'곳'})],
+   ['위치를 붙이는 데 드는 호출',x=>x.calls]];
+  let h='<div class="h lab">결과 지표</div><div class="h">지금</div><div class="h after">적용 후</div>';
+  for(const [k,f] of rows){const x=f(a),y=f(b);
+    h+=`<div class="lab">${k}</div><div class="v" data-k="지금">${x.v} ${T[x.t]}<small>${x.n}</small></div><div class="v after" data-k="적용 후">${y.v} ${T[y.t]}<small>${y.n}</small></div>`;}
+  $('cmp').innerHTML=h;
+  $('fx').textContent=
+`R(사용제한·금지) = 전면 사용금지 26 + 일부 사용제한 52 = 78   [실측, 파일 15084221]
+N(대상) = 212 (D·E 파일 수록분) 또는 ${fmt(D.base_rows)} (기준표 15046036)   [실측]
+c(좌표 채움률) = ${c}%   [가정 — 오픈API 명세에 좌표 항목은 있으나 실제 채움률은 인증키로만 측정 가능]
+
+① 유효 확인   지금 0 [실측: 파일에 기간·정의 없음. FMS 대조 ${FS.per}곳 모두 기준일에 조치 없음]  /  1·2단계 = R [설계값]
+② 해제 반영   지금 최장 ${fmt(FS.max)}일·중앙값 ${fmt(FS.med)}일 [실측: FMS 조치 종료일 → 파일 기준일 2025-12-31, ${FS.ended}곳]
+              1·2단계 = 최대 갱신 주기 P일 [설계값]
+③ 갱신 공백   지금 최대 ${D.gap.days}일 = ${D.gap.base} → ${D.gap.next} [실측: 포털 공고 일정으로 계산]  /  적용 후 최대 P일 [설계값]
+④ 위치 앎     지금 0 [실측]  /  적용 후 = round(78 × c) [가정]
+결합률        지금 D·E 원문 0% [실측]  /  기준표 자체 유일률 ${D.base_unique_rate}% = (${fmt(D.base_rows)} − ${fmt(D.base_dup)})÷${fmt(D.base_rows)} [실측]  /  적용 후 100% [설계값]
+지도 특정     지금 0 [실측]  /  적용 후 = round(N × c) [가정]
+호출 수       1단계(번호로 오픈API 조회): D·E는 번호별 N회, 기준표는 ⌈N÷20⌉회(15046035 한 페이지 최대 20건)  /  2단계: 일괄 파일 1회 [설계값]`;
+}
+['lv','pd','sc','cr'].forEach(i=>$(i).addEventListener('input',sim));sim();
+/* 3. 메타 */
+$('meta').innerHTML=D.meta.map(m=>`<tr><td class="num">${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td></tr>`).join('');
+/* 4. 창구 */
+const cls=v=>/^있음/.test(v)?'y':/^없음/.test(v)?'n':'p';
+$('win').innerHTML=D.windows.map(w=>`<tr><td><b>${w.ch}</b><br><span class="sub">${w.ds}</span></td>${['no','loc','xy','lim'].map(k=>`<td class="${cls(w[k])}">${w[k]}</td>`).join('')}<td>${w.fq}</td></tr>`).join('');
+$('winnote').textContent=D.winnote;
+/* 5. 한 줄 */
+$('row').textContent='facilNo=AR1969-0000378 · facilNm=자유시장A동 · roadAddr=〈도로명주소〉 · bldMgtNo=〈건물관리번호〉 · lon=〈경도, WGS84〉 · lat=〈위도, WGS84〉 · srcCrs=〈원 좌표계〉 · sfGrade=D · measure=1(전면 사용금지) · measureStart=2025-06-18 · measureEnd=2025-06-30 · active=N · notice=위험표지, 방송·인터넷 · signUrl=https://www.fms.or.kr/facilityInfo/AR1969-0000378 · updated=〈변동일〉';
+/* 6. 결합·D·E */
+const JN={'점검진단실시':'점검·진단 실시정보','안전관리부서':'안전관리부서 현황','노후30년':'30년 이상 노후','교량제원':'공공교량 주요제원','성능정보':'시설물 성능정보','안전취약DE':'D·E등급 취약시설물'};
+$('join').innerHTML=Object.keys(JN).map(k=>{const v=D.J[k];return `<div class="bar"><span>${JN[k]} <span class="sub num">${fmt(v.n)}행</span></span><div class="trk"><i class="${v.unique_rate<50?'lo':v.unique_rate<95?'mid':''}" style="width:${Math.max(v.unique_rate,0.6)}%"></i></div><span class="num">${v.unique_rate.toFixed(1)}%</span></div>`}).join('');
+$('joinnote').textContent=`기준표 ${fmt(D.base_rows)}행의 주소는 99.3%가 시군구에서 끝나고, 시설물명이 서로 겹치는 행이 ${fmt(D.namedup)}행입니다. D·E 표는 시도를 「전남」처럼 줄여 적어 원문 그대로는 한 건도 붙지 않습니다. 약칭을 풀고 시군구를 맞추면 ${D.dej.norm_unique}곳(${(D.dej.norm_unique/212*100).toFixed(1)}%)이 하나로 붙지만, 기준표에도 시설물번호·좌표가 없어 기계가 위치를 아는 곳은 여전히 0곳입니다.`;
+const de=D.de,lim=de.limit;
+$('de').innerHTML=[['교량',de.kind['교량']],['건축물',de.kind['건축물']],['기타·하천·댐·항만·옹벽',212-de.kind['교량']-de.kind['건축물']],['전면 사용금지',lim['전면 사용금지']],['일부 사용제한',lim['일부 사용제한']],['사용제한 없음',lim['사용제한 없음']],['사용제한 칸 공란',lim['']]].map(([k,v])=>`<div class="bar"><span>${k}</span><div class="trk"><i class="${/금지|제한$/.test(k)?'lo':''}" style="width:${v/212*100}%"></i></div><span class="num">${v}곳</span></div>`).join('');
+$('denote').textContent=`파일의 「차기점검진단일」이 열람일(2026-12-06)보다 앞선 행이 ${D.due}곳입니다. 파일이 2025-12-31 시점에 멈춰 있어 이후 점검이 반영되지 않은 결과입니다 — FMS 화면에서는 같은 시설의 최근 점검일이 2026년으로 갱신돼 있습니다(1절 표).`;
+/* 7. 진단표 */
+function draw(){const q=$('q').value.trim(),f=$('flt').value;
+ const r=D.rows.filter(x=>(!q||x.t.includes(q))&&(!f||(f==='api'&&x.k==='API')||(f==='file'&&x.k==='FILE')||(f==='no'&&x.n)||(f==='xy'&&x.xy)||(f==='lim'&&x.lim)||(f==='addrnono'&&x.a&&!x.n)));
+ $('cnt').textContent=`${r.length}종 표시 / 전체 ${D.rows.length}종`;
+ const o=v=>v?'●':'';
+ $('tb').innerHTML=r.map(x=>`<tr><td><a href="https://www.data.go.kr/data/${x.id}/${x.k==='API'?'openapi':'fileData'}.do" target="_blank" rel="noopener">${x.t}</a></td><td>${x.k==='API'?'API':'파일'}</td><td class="num">${x.u}</td><td>${o(x.a)}</td><td>${o(x.n)}</td><td>${o(x.xy)}</td><td>${o(x.g)}</td><td>${o(x.lim)}</td></tr>`).join('');}
+$('q').addEventListener('input',draw);$('flt').addEventListener('change',draw);draw();
+</script></body></html>
