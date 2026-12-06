@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>시연영상 — 전자 위험표지 데이터 진단판 v4</title>
+<title>시연영상 — 전자 위험표지 데이터 진단판 v5</title>
 <style>
 :root{--ink:#16213a;--sub:#5a6478;--bad:#c0392b;--line:#dde2ea;--bg:#f4f6f9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
@@ -15,25 +15,25 @@ ol button:hover,ol button:focus-visible{background:#eef2f8;outline:2px solid #9f
 ol b{font-variant-numeric:tabular-nums;color:var(--bad)}
 a{color:#1f4fa8}
 </style></head><body><main>
-<p class="sub">국토안전관리원 AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전 · 공공데이터 부문 · 시연영상(진단판 v4 실제 공개 화면 녹화, 2026-12-06)</p>
+<p class="sub">국토안전관리원 AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전 · 공공데이터 부문 · 시연영상(진단판 v5 실제 공개 화면 녹화, 2026-12-06)</p>
 <h1>사용금지 시설을 기계도 읽게 — 「전자 위험표지 데이터」 <span>시연</span></h1>
-<video id="v" controls playsinline preload="metadata" poster="media/demo_v4_poster.jpg">
-  <source src="media/demo_v4.mp4" type="video/mp4">
-  이 브라우저는 영상 재생을 지원하지 않습니다. <a href="media/demo_v4.mp4">영상 파일 받기(MP4)</a>
+<video id="v" controls playsinline preload="metadata" poster="media/demo_v5_poster.jpg">
+  <source src="media/demo_v5.mp4" type="video/mp4">
+  이 브라우저는 영상 재생을 지원하지 않습니다. <a href="media/demo_v5.mp4">영상 파일 받기(MP4)</a>
 </video>
-<p class="sub">1분 45초 · 1920×1080 · 소리 없음(장면마다 한국어 자막) · <a href="media/demo_v4.mp4">MP4 직접 열기</a> · 진단판 직접 조작: <a href="./">https://best5218o-ux.github.io/safety-sign-data/</a> · 참고자료: <a href="docs/참고자료_진단방법과결과.pdf">PDF</a></p>
+<p class="sub">1분 51초 · 1920×1080 · 소리 없음(장면마다 한국어 자막) · <a href="media/demo_v5.mp4">MP4 직접 열기</a> · 진단판 직접 조작: <a href="./">https://best5218o-ux.github.io/safety-sign-data/</a> · 참고자료: <a href="docs/참고자료_진단방법과결과.pdf">PDF</a></p>
 <section class="card"><h2 style="font-size:18px;margin:0 0 8px">장면 목록 — 누르면 그 장면으로 이동</h2>
 <ol id="sc">
-<li><button data-t="0"><b>0:00</b><span>제목 — 개방 파일이 「사용금지」라 적은 78곳, FMS로 확인하니 이미 끝난 조치</span></button></li>
-<li><button data-t="5"><b>0:05</b><span>1. 첫 화면 — 57/57곳 모두 기준일에 진행 중인 조치 없음 · 최장 2,205일 · 위치 아는 곳 0/78 · 사용제한 항목 있는 오픈API 0/23</span></button></li>
-<li><button data-t="14"><b>0:14</b><span>2. 78곳 실측 — 조회표에서 「전면 사용금지 26곳」 → 「자유시장」 검색: 파일은 전면 사용금지, FMS는 2025-06-18~06-30 종료</span></button></li>
-<li><button data-t="32"><b>0:32</b><span>3. 창구 비교 — 포털 파일 · 관리원 오픈API · 행정안전부 통합공개 API · FMS 화면, 한 장면(자유시장A동)</span></button></li>
-<li><button data-t="47.5"><b>0:47</b><span>4. 시뮬레이션 — 개방 수준(지금→1단계→2단계)·갱신 주기(연 1회→매일)·좌표 채움률(87% 실측, 바꾸면 가정)을 바꾸면 결과 즉시 재계산, 산식 표시</span></button></li>
-<li><button data-t="80.5"><b>1:20</b><span>5. 실연결 — 인증키 실호출: 관리원 API 좌표 49.6%, 「실시간」 표기 API D·E 점검일 2015~2017, 행정안전부 API 좌표 68곳</span></button></li>
-<li><button data-t="88"><b>1:28</b><span>6. 열 정의서·좌표계 — 「사용제한여부」를 현재·이력으로 분리, 현재 유효 여부 자동 산출, 좌표계 WGS84 통일</span></button></li>
-<li><button data-t="100"><b>1:40</b><span>7. 마무리 — 「번호 + 위치 + 지금 유효한 사용제한」을 한 줄로</span></button></li>
+<li><button data-t="0"><b>0:00</b><span>제목 — 개방 파일이 「사용금지」라 적은 78곳, 지금도 금지인지 기계는 알 수 없음</span></button></li>
+<li><button data-t="5"><b>0:05</b><span>1. 첫 화면 — FMS에 기간이 나온 57곳 모두 파일 기준일에 진행 중인 조치 없음 · 파일엔 종료일이 없음(FMS 종료→기준일 최장 2,205일) · 위치 아는 곳 0/78</span></button></li>
+<li><button data-t="14"><b>0:14</b><span>2. 78곳 실측 — 「자유시장」 검색: 파일은 전면 사용금지, FMS는 2025-06-18~06-30 종료 / 「의정부체육관」: 종료일 없는 전면 사용금지(지금도 유효할 수 있음)</span></button></li>
+<li><button data-t="38"><b>0:38</b><span>3. 창구 비교 — 포털 파일 · 관리원 오픈API · 행정안전부 통합공개 API · FMS 화면, 한 장면(자유시장A동)</span></button></li>
+<li><button data-t="53.5"><b>0:53</b><span>4. 시뮬레이션 — 개방 수준(지금→1단계→2단계)·갱신 주기(연 1회→매일)·좌표 채움률(72% 실측, 바꾸면 가정)을 바꾸면 결과 즉시 재계산, 산식 표시</span></button></li>
+<li><button data-t="86.5"><b>1:26</b><span>5. 실연결 — 인증키 실호출: 관리원 API 좌표 약 50%, 「실시간」 표기 API D·E 점검일 2015~2017, 행정안전부 API 번호 일치 좌표 56곳</span></button></li>
+<li><button data-t="94"><b>1:34</b><span>6. 열 정의서·좌표계 — 범위 D·E 전체(212곳), 「사용제한여부」를 현재·이력으로 분리, 현재 유효 여부 자동 산출, 좌표계 WGS84 통일</span></button></li>
+<li><button data-t="105.7"><b>1:45</b><span>7. 마무리 — 「번호 + 위치 + 지금 유효한 사용제한」을 한 줄로</span></button></li>
 </ol></section>
-<p class="sub">영상 속 강조 테두리·자막은 녹화 때 덧입힌 것이며, 수치와 화면은 모두 공개 진단판 v4(2026-12-06)의 실제 출력입니다. 개인정보·인증키는 들어 있지 않습니다.</p>
+<p class="sub">영상 속 강조 테두리·자막은 녹화 때 덧입힌 것이며, 수치와 화면은 모두 공개 진단판 v5(2026-12-06)의 실제 출력입니다. 개인정보·인증키는 들어 있지 않습니다.</p>
 </main>
 <script>
 const v=document.getElementById('v');
