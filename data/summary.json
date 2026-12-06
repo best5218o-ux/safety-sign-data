@@ -1,0 +1,38 @@
+{
+ "total": 170,
+ "file": 147,
+ "api": 23,
+ "fmt": {
+  "CSV|JSON + XML": 119,
+  "PDF": 4,
+  "JPG": 3,
+  "TTL": 17,
+  "HWPX": 1,
+  "CSV": 3
+ },
+ "tab": 122,
+ "tab_cols": 107,
+ "addr": 38,
+ "geo": 1,
+ "admcode": 0,
+ "bldkey": 0,
+ "facno": 12,
+ "addr_only": 26,
+ "addr_and_no": 12,
+ "grade": 11,
+ "grade_with_no": 4,
+ "freq": {
+  "연간": 90,
+  "수시 (1회성 데이터)": 57
+ },
+ "api_year": {
+  "2025": 3,
+  "2022": 7,
+  "2026": 12,
+  "2023": 1
+ },
+ "dl_file": 178635,
+ "dl_api": 3567,
+ "name_based": 28,
+ "name_no_id": 26
+}

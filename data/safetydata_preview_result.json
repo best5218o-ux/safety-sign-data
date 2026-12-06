@@ -1,0 +1,89 @@
+{
+ "716": {
+  "name": "건축물",
+  "n": 100,
+  "no_filled": 100,
+  "pstn_words": {
+   "2": 95,
+   "3": 5
+  },
+  "grades": {
+   "B등급": 85,
+   "C등급": 1,
+   "A등급": 14
+  },
+  "recent_max": "20170908",
+  "sample": [
+   [
+    "AR2003-0002546",
+    "2호선 206 센텀시티 역사",
+    "부산광역시 해운대구"
+   ],
+   [
+    "AR2003-0002545",
+    "2호선 207 민락 역사",
+    "부산광역시 수영구"
+   ]
+  ],
+  "fields": [
+   "CMCN_DAY",
+   "FCLTY_ASRT",
+   "FCLTY_KND",
+   "FCLTY_MAIN_SPCFC",
+   "FCLTY_NM",
+   "FCLTY_NO",
+   "FCLTY_SE_NM",
+   "FRNT_SIDE_ETC_PHOTO",
+   "FRVI_PHOTO",
+   "GAAD_INST",
+   "NETE_CHCK_DGNS_DAY",
+   "PSTN",
+   "RCNT_CHCK_DGNS_DAY",
+   "STTS_GRD_NM"
+  ]
+ },
+ "717": {
+  "name": "교량",
+  "n": 100,
+  "no_filled": 100,
+  "pstn_words": {
+   "2": 87,
+   "3": 13
+  },
+  "grades": {
+   "양호": 8,
+   "B등급": 77,
+   "A등급": 8,
+   "C등급": 7
+  },
+  "recent_max": "20170813",
+  "sample": [
+   [
+    "BR2015-0000273",
+    "RAMP-A교",
+    "경기도 안성시"
+   ],
+   [
+    "BR2010-0000213",
+    "RAMP-A교",
+    "경상북도 예천군"
+   ]
+  ],
+  "fields": [
+   "CMCN_DAY",
+   "FCLTY_ASRT",
+   "FCLTY_KND",
+   "FCLTY_MAIN_SPCFC",
+   "FCLTY_NM",
+   "FCLTY_NO",
+   "FCLTY_SE_NM",
+   "FRNT_SIDE_ETC_PHOTO",
+   "FRVI_PHOTO",
+   "GAAD_INST",
+   "NETE_CHCK_DGNS_DAY",
+   "PSTN",
+   "RCNT_CHCK_DGNS_DAY",
+   "STTS_GRD_NM"
+  ]
+ }
+}
